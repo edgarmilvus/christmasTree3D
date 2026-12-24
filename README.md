@@ -61,10 +61,6 @@ To refresh the screenshot in this README:
 node tests/smoke.mjs --screenshot docs/evergreen.png
 ```
 
-## Article
-
-`articles/01_evergreen-3d-christmas-tree.md` is the dev.to draft that walks through the tree profile and the listing in `src/tree.js`. It is checked against this repository with the article checker.
-
 ## License
 
 MIT — see `LICENSE`.
