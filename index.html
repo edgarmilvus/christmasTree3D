@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evergreen — a decorated 3D Christmas tree in one page</title>
+  <meta name="description" content="A decorated 3D Christmas tree rendered live in the browser with Three.js. Drag to orbit, scroll to zoom, right-drag to pan." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a18'/%3E%3Cpath d='M32 8 17 30h8L13 46h12v10h14V46h12L39 30h8z' fill='%231f6b43'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%23ffd166'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="eyebrow">A single-page WebGL scene</p>
+    <h1>Evergreen</h1>
+    <p class="lede">A decorated Christmas tree grown entirely from code. Drag to orbit, scroll to zoom, right-drag to pan.</p>
+  </header>
+
+  <footer class="dock">
+    <p class="stats" id="stats">Growing the tree…</p>
+    <div class="controls" id="controls" role="group" aria-label="Scene controls">
+      <button type="button" id="toggle-rotation" class="control" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+        <span data-label>Pause rotation</span>
+      </button>
+      <button type="button" id="toggle-snow" class="control" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11M12 6l2.4-2.4M12 6 9.6 3.6M12 18l2.4 2.4M12 18l-2.4 2.4M6.6 9.4 3.8 8.6M6.6 14.6l-2.8.8M17.4 9.4l2.8-.8M17.4 14.6l2.8.8"/></svg>
+        <span data-label>Hide snow</span>
+      </button>
+      <button type="button" id="reset-view" class="control" title="Return to the opening view (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>
+        <span data-label>Reset view</span>
+      </button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Drag to orbit · scroll to zoom · right-drag to pan · hover a control to see what it does.</p>
+  </footer>
+
+  <div id="loading" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loading-text">Growing the tree…</span>
+  </div>
+
+  <script>
+    window.setTimeout(function () {
+      if (!document.documentElement.hasAttribute('data-ready')) {
+        var text = document.getElementById('loading-text');
+        if (text) text.textContent = 'Still waiting for Three.js from the CDN. Check your internet connection, then reload the page.';
+      }
+    }, 12000);
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
