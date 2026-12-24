@@ -249,7 +249,7 @@ npm install --no-audit --no-fund
 ```
 
 ```
-added 1 package in 444ms
+added 1 package in 381ms
 ```
 
 Start the page and open the address it prints in Chrome:
@@ -301,7 +301,7 @@ PASS no console errors
 22 checks, 0 failed
 ```
 
-Measured on the fresh clone, `time npm test` reported 3.89 s user, 2.67 s system, 67% CPU and 9.672 s total wall time, including Node startup. The test starts its own server on a free port, opens the page in Chrome, waits for the first rendered frame and then drives the real page with mouse and keyboard events. It reads the camera back from the live scene to confirm that a left-drag changed the azimuth, the wheel shortened the distance to the pivot, and a right-drag moved the pivot. For each of the three buttons it checks the scene state together with the label and `aria-pressed` value. It checks the hint line on hover, focus, leave and blur, checks `Space`, `S` and `R`, and fails if the console logged a single error.
+On the fresh clone, `time npm test` reported 3.86 s user, 1.83 s system, 82% CPU and 6.924 s total wall time, including Node startup. The test starts its own server on a free port, opens the page in Chrome, waits for the first rendered frame and then drives the real page with mouse and keyboard events. It reads the camera back from the live scene to confirm that a left-drag changed the azimuth, the wheel shortened the distance to the pivot, and a right-drag moved the pivot. For each of the three buttons it checks the scene state together with the label and `aria-pressed` value. It checks the hint line on hover, focus, leave and blur, checks `Space`, `S` and `R`, and fails if the console logged a single error.
 
 ## One shape, every angle
 
