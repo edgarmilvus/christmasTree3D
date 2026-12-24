@@ -1,9 +1,9 @@
 // tree.js — the evergreen itself.
 //
 // One scooped, tiered profile (profileRadius) drives three things: a dark
-// lathe-turned core that blocks see-through holes, 5,200 instanced needle
-// sprays that give the tree its fuzzy silhouette, and the surface lookup
-// ornaments.js uses to hang baubles on the same tree.
+// lathe-turned core that blocks see-through holes, TREE.boughs instanced
+// needle sprays that give the tree its fuzzy silhouette, and the surface
+// lookup ornaments.js uses to hang baubles on the same tree.
 import * as THREE from 'three';
 
 export const TREE = Object.freeze({
@@ -54,7 +54,7 @@ function latheCore() {
 }
 
 function needleGeometry() {
-  // A six-sided cone, tip pointing down +Z, base at the origin.
+  // A six-sided cone: base at the origin, tip pointing along +Z.
   const geometry = new THREE.ConeGeometry(0.16, 1, 6, 1);
   geometry.rotateX(Math.PI / 2);
   geometry.translate(0, 0, 0.5);
@@ -137,7 +137,7 @@ export function createTree() {
     dir.z += (rand() - 0.5) * 0.36;
     dir.normalize();
 
-    const length = THREE.MathUtils.lerp(0.42, 0.85, r / TREE.baseRadius) * (0.8 + rand() * 0.4) * (0.78 + 0.3 * local);
+    const length = THREE.MathUtils.lerp(0.42, 0.85, r / TREE.baseRadius) * (0.8 + rand() * 0.4) * (1.05 - 0.28 * local);
     const width = length * (0.2 + rand() * 0.12);
     const thick = width * (0.55 + rand() * 0.25);
 
@@ -149,7 +149,7 @@ export function createTree() {
     dummy.updateMatrix();
     boughs.setMatrixAt(i, dummy.matrix);
 
-    // A fifth of the top-of-tier boughs carry a little frost.
+    // A fifth of the boughs along the bottom rim of each tier carry a little frost.
     const frosted = local < 0.16 && rand() < 0.22;
     const hue = 0.34 + rand() * 0.05;
     const saturation = frosted ? 0.22 : 0.58 + rand() * 0.2;
