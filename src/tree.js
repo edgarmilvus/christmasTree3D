@@ -26,13 +26,18 @@ export function mulberry32(seed) {
   };
 }
 
+/** Unscalloped width at t: the envelope that the tiers squeeze and the strands follow. */
+export function envelopeRadius(t) {
+  const u = THREE.MathUtils.clamp(t, 0, 1);
+  return TREE.baseRadius * Math.pow(1 - u, 0.92);
+}
+
 /** Radius of the foliage at t in [0, 1], where t = 0 is the bottom skirt and t = 1 the tip. */
 export function profileRadius(t) {
   const u = THREE.MathUtils.clamp(t, 0, 1);
   const tier = u * TREE.tiers;
   const local = tier - Math.floor(tier);       // 0 at the bottom of a tier, 1 at its top
-  const envelope = TREE.baseRadius * Math.pow(1 - u, 0.92);
-  return envelope * (1.05 - 0.3 * local);      // each tier narrows upward, then the next overhangs
+  return envelopeRadius(u) * (1.05 - 0.3 * local);  // each tier narrows upward, then the next overhangs
 }
 
 /** A point on the tree surface at height parameter t and azimuth theta. */

@@ -5,7 +5,7 @@
 // envelope as the foliage, so they sit on the silhouette instead of inside it.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { TREE, mulberry32, profileRadius, surfacePoint } from './tree.js';
+import { TREE, envelopeRadius, mulberry32, profileRadius, surfacePoint } from './tree.js';
 
 const BAUBLES = 96;
 const LIGHTS = 240;
@@ -43,14 +43,10 @@ function weightedPick(list, rand) {
   return list[list.length - 1][0];
 }
 
-// Smooth radius of the decorative strands: the foliage envelope, pushed out
-// far enough to clear the needle sprays on the overhanging skirts.
-function envelope(t) {
-  const u = THREE.MathUtils.clamp(t, 0, 1);
-  return TREE.baseRadius * Math.pow(1 - u, 0.92);
-}
+// Smooth radius of the decorative strands: the shared foliage envelope,
+// pushed out far enough to clear the needle sprays on the overhanging skirts.
 function strandRadius(t) {
-  return envelope(t) * 1.05 + 0.3;
+  return envelopeRadius(t) * 1.05 + 0.3;
 }
 
 function buildBaubles(group, rand) {
